@@ -225,7 +225,8 @@ public sealed class OrderCancelTests
         Assert.Contains("FROM [StwPh_26950430_2026].dbo.AD a", marginSql, StringComparison.Ordinal);
         Assert.Contains("LEFT JOIN [StwPh_26950430_2026].dbo.SkCeny c ON c.IDS = a.CenyIDS", marginSql, StringComparison.Ordinal);
         Assert.Contains("c.Marze", marginSql, StringComparison.Ordinal);
-        Assert.Contains("GRANT SELECT ON [StwPh_26950430_2026].dbo.SkCeny TO phmtrans_dispatch;", PohodaAddressSql.MarginPermissionMessage("StwPh_26950430_2026"), StringComparison.Ordinal);
+        Assert.Contains("USE [StwPh_26950430_2026];", PohodaAddressSql.MarginPermissionMessage("StwPh_26950430_2026"), StringComparison.Ordinal);
+        Assert.Contains("GRANT SELECT ON dbo.SkCeny TO [phmtrans_dispatch];", PohodaAddressSql.MarginPermissionMessage("StwPh_26950430_2026"), StringComparison.Ordinal);
         Assert.Equal(12.5m, PohodaMarginRow.ToMargin(new PohodaMarginRow { CenyIDS = "VO", Marze = 12.5m }).Percent);
         Assert.Contains("nemá v Pohodě cenovou hladinu", PohodaMarginRow.ToMargin(new PohodaMarginRow { CenyIDS = " " }).Message);
         Assert.Contains("Cenová hladina VO nemá", PohodaMarginRow.ToMargin(new PohodaMarginRow { CenyIDS = "VO" }).Message);
@@ -263,10 +264,15 @@ public sealed class OrderCancelTests
         Assert.DoesNotContain("UPDATE", sql, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("DELETE", sql, StringComparison.OrdinalIgnoreCase);
         Assert.Equal("%12!%3%", PohodaAddressSql.Like("12%3"));
-        Assert.Contains(
-            "GRANT SELECT ON [StwPh_26950430_2026].dbo.AD TO phmtrans_dispatch;",
-            PohodaAddressSql.PermissionMessage(PohodaAddressSql.DefaultDatabase),
-            StringComparison.Ordinal);
+        var denied = PohodaAddressSql.PermissionMessage(
+            PohodaAddressSql.DefaultDatabase,
+            PohodaAddressSql.SqlDetail(230, "The SELECT permission was denied on the column 'Firma' of the object 'AD'."));
+        Assert.Contains("USE [StwPh_26950430_2026];", denied, StringComparison.Ordinal);
+        Assert.Contains("CREATE USER [phmtrans_dispatch] FOR LOGIN [phmtrans_dispatch];", denied, StringComparison.Ordinal);
+        Assert.Contains("GRANT SELECT ON dbo.AD TO [phmtrans_dispatch];", denied, StringComparison.Ordinal);
+        Assert.Contains("chyba 230", denied, StringComparison.Ordinal);
+        Assert.Contains("column 'Firma'", denied, StringComparison.Ordinal);
+        Assert.DoesNotContain("ON [StwPh_26950430_2026].dbo.AD", denied, StringComparison.Ordinal);
         Assert.True(PohodaAddressSql.IsPermissionError(229));
     }
 

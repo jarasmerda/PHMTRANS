@@ -21,6 +21,9 @@ public sealed record PohodaAddress(
 public sealed class PohodaAddressBookException(string message, bool permissionDenied = false) : Exception(message)
 {
     public bool PermissionDenied { get; } = permissionDenied;
+
+    /// <summary>Číslo a text chyby z SQL Serveru, když oprávnění chybí.</summary>
+    public string? SqlDetail { get; init; }
 }
 
 public sealed record PohodaAddressGroup(int Id, string? Ico, string? Group, string? Name = null);
@@ -51,9 +54,21 @@ public static partial class PohodaAddressSql
 
     public const string Login = "phmtrans_dispatch";
 
-    public static string PermissionMessage(string database) =>
-        $"Účet {Login} nemá oprávnění SELECT na adresář Pohody {database}.dbo.AD. " +
-        $"Správce databáze musí spustit: GRANT SELECT ON [{database}].dbo.AD TO {Login};";
+    public static string PermissionMessage(string database, string? sqlDetail = null) =>
+        Denied($"adresář Pohody {database}.dbo.AD", database, "dbo.AD", sqlDetail);
+
+    // GRANT nejde zapsat s názvem jiné databáze, proto USE. Uživatel v databázi Pohody se založí, jen když chybí (chyba 916).
+    public static string GrantScript(string database, string table) =>
+        $"USE [{database}]; IF USER_ID('{Login}') IS NULL CREATE USER [{Login}] FOR LOGIN [{Login}]; GRANT SELECT ON {table} TO [{Login}];";
+
+    // Text z SQL Serveru říká, co přesně chybí: celá databáze (916), tabulka (229), nebo jen sloupec (230).
+    public static string SqlDetail(int number, string message) =>
+        $"SQL Server: chyba {number}: {message.Trim()}";
+
+    private static string Denied(string what, string database, string table, string? sqlDetail) =>
+        $"Účet {Login} nemá oprávnění číst {what}." +
+        (string.IsNullOrWhiteSpace(sqlDetail) ? "" : $" ({sqlDetail})") +
+        $" Správce databáze musí v SQL Serveru spustit: {GrantScript(database, table)}";
 
     public static string DatabaseName(string? configured)
     {
@@ -83,9 +98,8 @@ public static partial class PohodaAddressSql
         WHERE ID IN @Ids OR ICO IN @Icos
         """;
 
-    public static string MarginPermissionMessage(string database) =>
-        $"Účet {Login} nemá oprávnění SELECT na cenové hladiny Pohody {database}.dbo.SkCeny. " +
-        $"Správce databáze musí spustit: GRANT SELECT ON [{database}].dbo.SkCeny TO {Login};";
+    public static string MarginPermissionMessage(string database, string? sqlDetail = null) =>
+        Denied($"cenové hladiny Pohody {database}.dbo.SkCeny", database, "dbo.SkCeny", sqlDetail);
 
     // Marže je u cenové hladiny zákazníka (Pohoda: Cena → Výchozí nastavení), ne přímo v adresáři.
     public static string MarginSql(string database) =>
@@ -221,7 +235,7 @@ public sealed class SqlPohodaAddressBook(IConfiguration configuration, IOptions<
         catch (PohodaAddressBookException exception) when (exception.PermissionDenied)
         {
             var database = PohodaAddressSql.DatabaseName(options.Value.AddressBookDatabase);
-            throw new PohodaAddressBookException(PohodaAddressSql.MarginPermissionMessage(database), permissionDenied: true);
+            throw new PohodaAddressBookException(PohodaAddressSql.MarginPermissionMessage(database, exception.SqlDetail), permissionDenied: true);
         }
 
         return PohodaMarginRow.ToMargin(rows.FirstOrDefault());
@@ -242,7 +256,11 @@ public sealed class SqlPohodaAddressBook(IConfiguration configuration, IOptions<
         }
         catch (SqlException exception) when (PohodaAddressSql.IsPermissionError(exception.Number))
         {
-            throw new PohodaAddressBookException(PohodaAddressSql.PermissionMessage(database), permissionDenied: true);
+            var detail = PohodaAddressSql.SqlDetail(exception.Number, exception.Message);
+            throw new PohodaAddressBookException(PohodaAddressSql.PermissionMessage(database, detail), permissionDenied: true)
+            {
+                SqlDetail = detail
+            };
         }
         catch (SqlException exception)
         {
