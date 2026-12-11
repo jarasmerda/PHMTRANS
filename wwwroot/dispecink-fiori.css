@@ -1,0 +1,481 @@
+/* Dispečink – vzhled ve stylu SAP Fiori (S/4HANA, motiv Horizon).
+   Jen pro stránku Dispečink (body.fiori), ostatní moduly používají erp.css beze změny.
+   Načítá se po stylech stránky, proto má každé pravidlo předponu body.fiori. */
+
+body.fiori {
+  /* Barvy a rozměry podle Fiori Horizon. */
+  --f-brand: #0070f2;
+  --f-brand-hover: #0064d9;
+  --f-brand-active: #0057bd;
+  --f-link: #0064d9;
+  --f-text: #1d2d3e;
+  --f-text-2: #556b82;
+  --f-bg: #f5f6f7;
+  --f-card: #ffffff;
+  --f-line: #d9d9d9;
+  --f-line-soft: #e5e5e5;
+  --f-field: #556b81;
+  --f-hover: #eaecee;
+  --f-selected: #ebf8ff;
+  --f-focus: #0032a5;
+  --f-positive: #256f3a;
+  --f-positive-bg: #f5fae5;
+  --f-critical: #aa5808;
+  --f-critical-bg: #fff8d6;
+  --f-negative: #aa0808;
+  --f-negative-bg: #ffeaf4;
+  --f-info: #0064d9;
+  --f-info-bg: #e1f4ff;
+  --f-neutral-bg: #eff1f2;
+  --f-shadow: 0 0 0.125rem rgba(34, 53, 72, 0.15), 0 0.125rem 0.5rem rgba(34, 53, 72, 0.15);
+  --f-shadow-lg: 0 0 0.125rem rgba(34, 53, 72, 0.15), 0 1rem 2rem rgba(34, 53, 72, 0.25);
+  --f-radius: 0.75rem;
+  --f-radius-sm: 0.5rem;
+
+  /* Proměnné erp.css a stránky přemapované na Fiori. */
+  --bg: var(--f-bg);
+  --surface: var(--f-card);
+  --text: var(--f-text);
+  --text-secondary: var(--f-text-2);
+  --accent: var(--f-brand);
+  --button: var(--f-brand);
+  --button-hover: var(--f-brand-hover);
+  --on-button: #fff;
+  --ink: var(--f-text);
+  --navy: var(--f-text);
+  --border: var(--f-line);
+  --table-header: var(--f-card);
+  --table-stripe: var(--f-card);
+  --alert: var(--f-negative);
+  --load-bg: #e1f4ff; --load-line: #0070f2;
+  --unload-a-bg: #f5fae5; --unload-a-line: #36a41d;
+  --unload-b-bg: #ebf5cb; --unload-b-line: #256f3a;
+  --docs-bg: var(--f-critical-bg); --docs-line: #e76500;
+
+  background: var(--f-bg);
+  color: var(--f-text);
+  font-family: "72", "72full", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 0.875rem;
+}
+
+/* Bez kapky z loga v pozadí: Fiori má klidnou šedou plochu. */
+body.fiori::before { display: none; }
+
+body.fiori h1, body.fiori h2, body.fiori h3, body.fiori h4 { color: var(--f-text); }
+body.fiori h2 { font-size: 1rem; font-weight: 700; }
+body.fiori a { color: var(--f-link); }
+body.fiori .note { color: var(--f-text-2); font-size: 0.8125rem; }
+body.fiori #orders-view > p, body.fiori #queue-view > p { width: var(--page); margin-inline: auto; }
+body.fiori #order-message, body.fiori #queue-message, body.fiori .route-warn, body.fiori .note.warn { color: var(--f-negative); }
+
+/* ---------- Shell bar (hlavička) ---------- */
+body.fiori > header,
+body.fiori:not(.landing) > header:not(.login-bar) {
+  width: 100%;
+  margin: 0;
+  padding: 0.35rem 1rem;
+  min-height: 3.25rem;
+  align-items: center;
+  border-bottom: 0;
+  background: var(--f-card);
+  box-shadow: var(--f-shadow);
+}
+body.fiori > header > div:first-child { align-items: center !important; }
+body.fiori > header .brand { font-size: 1rem; letter-spacing: 0.06em; color: var(--f-text); }
+body.fiori > header .brand span { color: var(--f-brand); }
+body.fiori > header > div:first-child h1 {
+  border-left: 1px solid var(--f-line);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--f-text);
+}
+body.fiori .site-back, body.fiori .module-links a, body.fiori .module-links span {
+  color: var(--f-link);
+  background: transparent;
+  border: 0;
+  border-radius: var(--f-radius-sm);
+  font-weight: 400;
+}
+body.fiori .module-links a:hover, body.fiori .site-back:hover { background: var(--f-hover); text-decoration: none; }
+body.fiori .module-links [aria-current="page"] {
+  color: var(--f-text);
+  font-weight: 700;
+  background: var(--f-selected);
+  box-shadow: none;
+}
+body.fiori .header-actions button { background: transparent; color: var(--f-link); border: 1px solid var(--f-line); }
+body.fiori .header-actions button:hover { background: var(--f-hover); }
+
+/* ---------- Icon tab bar (záložky pohledů) ---------- */
+body.fiori > .view-tabs {
+  width: 100%;
+  margin: 0 0 1rem;
+  padding: 0 1rem;
+  gap: 0;
+  background: var(--f-card);
+  box-shadow: inset 0 -1px 0 var(--f-line);
+}
+body.fiori > .view-tabs button, body.fiori > .view-tabs button.ghost {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--f-text-2);
+  font-weight: 400;
+  box-shadow: none;
+}
+body.fiori > .view-tabs button:hover, body.fiori > .view-tabs button.ghost:hover { color: var(--f-text); background: transparent; box-shadow: inset 0 -2px 0 var(--f-line); }
+body.fiori > .view-tabs button[aria-current="page"], body.fiori > .view-tabs button.ghost[aria-current="page"] {
+  color: var(--f-brand);
+  background: transparent;
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--f-brand);
+}
+
+/* ---------- Tlačítka ---------- */
+/* Výchozí tlačítko je bílé s modrým textem. Modré (zvýrazněné) je jen hlavní akce obrazovky. */
+body.fiori button {
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  border: 1px solid #bcc3ca;
+  border-radius: var(--f-radius-sm);
+  background: var(--f-card);
+  color: var(--f-link);
+  font: inherit;
+  font-weight: 600;
+  box-shadow: none;
+  cursor: pointer;
+}
+body.fiori button:hover { background: var(--f-hover); border-color: #bcc3ca; color: var(--f-link); }
+body.fiori button:active { background: var(--f-selected); }
+body.fiori #order-save, body.fiori #open-order-create, body.fiori #week-new, body.fiori #order-reload, body.fiori #queue-reload,
+body.fiori #order-create button[type="submit"], body.fiori #doc-camera-button {
+  background: var(--f-brand);
+  border-color: var(--f-brand);
+  color: #fff;
+}
+body.fiori #order-save:hover, body.fiori #open-order-create:hover, body.fiori #week-new:hover, body.fiori #order-reload:hover, body.fiori #queue-reload:hover,
+body.fiori #order-create button[type="submit"]:hover, body.fiori #doc-camera-button:hover {
+  background: var(--f-brand-hover);
+  border-color: var(--f-brand-hover);
+  color: #fff;
+}
+/* Potvrdit k fakturaci = "Accept" (zelené), Stornovat = "Reject" (červené). */
+body.fiori #order-confirm, body.fiori #doc-confirm-button, body.fiori #confirm-docs-dialog button[type="submit"], body.fiori [data-dv-confirm] {
+  background: var(--f-positive-bg);
+  border-color: #36a41d;
+  color: var(--f-positive);
+}
+body.fiori #order-confirm:hover, body.fiori #doc-confirm-button:hover, body.fiori #confirm-docs-dialog button[type="submit"]:hover, body.fiori [data-dv-confirm]:hover {
+  background: #ebf5cb;
+  color: var(--f-positive);
+}
+body.fiori #order-cancel { background: var(--f-card); border-color: #f53232; color: var(--f-negative); }
+body.fiori #order-cancel:hover { background: var(--f-negative-bg); color: var(--f-negative); }
+body.fiori button.ghost,
+body.fiori .stop-actions [data-stop-up], body.fiori .stop-actions [data-stop-down] {
+  background: var(--f-card);
+  color: var(--f-link);
+  border: 1px solid #bcc3ca;
+}
+body.fiori button.ghost:hover,
+body.fiori .stop-actions [data-stop-up]:hover, body.fiori .stop-actions [data-stop-down]:hover {
+  background: var(--f-hover);
+  color: var(--f-link);
+  border-color: #bcc3ca;
+}
+body.fiori button:disabled { opacity: 0.4; cursor: default; }
+body.fiori button.linkish {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--f-link);
+  font-weight: 600;
+  text-decoration: none;
+}
+body.fiori button.linkish:hover { text-decoration: underline; background: transparent; color: var(--f-link); }
+body.fiori button:focus-visible, body.fiori a:focus-visible,
+body.fiori input:focus-visible, body.fiori select:focus-visible, body.fiori textarea:focus-visible {
+  outline: 2px solid var(--f-focus);
+  outline-offset: 1px;
+}
+
+/* ---------- Pole formulářů ---------- */
+body.fiori label { color: var(--f-text-2); font-size: 0.8125rem; font-weight: 400; }
+body.fiori input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body.fiori select,
+body.fiori textarea {
+  min-height: 2.25rem;
+  padding: 0 0.625rem;
+  border: 1px solid var(--f-field);
+  border-radius: 0.25rem;
+  background: #fff;
+  color: var(--f-text);
+  font: inherit;
+  font-size: 0.875rem;
+  box-shadow: none;
+}
+body.fiori textarea { padding: 0.5rem 0.625rem; }
+body.fiori input:hover, body.fiori select:hover, body.fiori textarea:hover { border-color: var(--f-brand-hover); background: #fff; }
+body.fiori input[type="time"], body.fiori input[type="date"] { padding: 0 0.4rem; }
+body.fiori .date-time input[type="time"] { flex-basis: 7.4rem; }
+body.fiori input[readonly] { background: var(--f-bg); border-color: var(--f-line); }
+body.fiori input:disabled, body.fiori select:disabled, body.fiori textarea:disabled { background: var(--f-bg); border-color: var(--f-line); opacity: 0.7; }
+body.fiori input[type="checkbox"] { accent-color: var(--f-brand); }
+
+/* ---------- Karty a plochy ---------- */
+body.fiori #order-filter, body.fiori #order-table-wrap, body.fiori #calendar-wrap, body.fiori #queue-wrap,
+body.fiori .vehicle-wrap, body.fiori #version-page, body.fiori #order-create-wrap, body.fiori #order-detail {
+  background: var(--f-card);
+  border: 0;
+  border-radius: var(--f-radius);
+  box-shadow: var(--f-shadow);
+}
+body.fiori #order-filter { padding: 0.75rem 1rem; }
+body.fiori #order-table-wrap, body.fiori #calendar-wrap, body.fiori #queue-wrap { padding: 0.75rem 1rem 1rem; }
+body.fiori .cards article {
+  border: 0;
+  border-radius: var(--f-radius);
+  background: var(--f-card);
+  box-shadow: var(--f-shadow);
+}
+body.fiori .cards span { color: var(--f-text-2); font-size: 0.8125rem; }
+body.fiori .cards strong { color: var(--f-text); font-weight: 400; font-size: 1.75rem; }
+
+/* ---------- Tabulky (Fiori responsive table) ---------- */
+body.fiori table { font-size: 0.875rem; background: var(--f-card); }
+body.fiori th {
+  background: var(--f-card);
+  color: var(--f-text-2);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  border-bottom: 1px solid var(--f-line);
+  text-transform: none;
+  letter-spacing: 0;
+}
+body.fiori td { border-bottom: 1px solid var(--f-line-soft); }
+body.fiori tbody, body.fiori tbody tr:nth-child(even) { background: var(--f-card); }
+body.fiori tbody tr:hover { background: var(--f-hover); }
+body.fiori .reason-row td { background: var(--f-critical-bg); }
+body.fiori .reason-row .reason-label { color: var(--f-critical); }
+
+/* ---------- Stavy (Object Status) ---------- */
+body.fiori .status-pill, body.fiori .pill {
+  border-radius: 0.25rem;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: none;
+}
+body.fiori .status-pill[data-status="Nová"] { background: var(--f-info-bg); color: var(--f-info); }
+body.fiori .status-pill[data-status="Naplánovaná"] { background: #f0ecfd; color: #5d36ff; }
+body.fiori .status-pill[data-status="Na cestě"] { background: var(--f-critical-bg); color: var(--f-critical); }
+body.fiori .status-pill[data-status="Doručeno"] { background: #e3f9f6; color: #046c7a; }
+body.fiori .status-pill[data-status="K fakturaci"] { background: var(--f-positive-bg); color: var(--f-positive); }
+body.fiori .status-pill[data-status="Vyfakturováno"] { background: var(--f-neutral-bg); color: var(--f-text-2); }
+body.fiori .status-pill[data-status="Stornováno"] { background: var(--f-negative-bg); color: var(--f-negative); }
+body.fiori .pill.ok { background: var(--f-positive-bg); color: var(--f-positive); }
+body.fiori .pill.warn { background: var(--f-negative-bg); color: var(--f-negative); }
+
+/* ---------- Dialogy ---------- */
+body.fiori dialog {
+  border: 0;
+  border-radius: var(--f-radius);
+  box-shadow: var(--f-shadow-lg);
+  background: var(--f-bg);
+  padding: 0;
+}
+body.fiori dialog::backdrop { background: rgba(0, 0, 0, 0.35); }
+body.fiori dialog > section, body.fiori dialog > form { border-radius: var(--f-radius); }
+body.fiori #order-create-wrap, body.fiori #order-detail { box-shadow: none; border-radius: var(--f-radius); background: var(--f-bg); padding: 0 1rem 1rem; }
+body.fiori .dialog-head, body.fiori .detail-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  margin: 0 -1rem 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--f-card);
+  border: 0;
+  border-radius: var(--f-radius) var(--f-radius) 0 0;
+  box-shadow: inset 0 -1px 0 var(--f-line);
+}
+body.fiori .dialog-head h2, body.fiori .detail-title h2 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+body.fiori #docs-dialog > section, body.fiori #confirm-docs-dialog > section,
+body.fiori #confirm-docs-dialog > form { padding: 0 1rem 1rem; }
+
+/* ---------- Formulář zakázky (Object Page sekce) ---------- */
+body.fiori .form-card,
+body.fiori .loads, body.fiori [data-route] {
+  border: 0;
+  border-radius: var(--f-radius);
+  background: var(--f-card);
+  box-shadow: var(--f-shadow);
+}
+body.fiori .form-card.card-customer, body.fiori .form-card.card-schedule,
+body.fiori .form-card.card-price, body.fiori .form-card.card-state {
+  background: var(--f-card);
+  border: 0;
+  box-shadow: var(--f-shadow), inset 4px 0 0 var(--card-line);
+  padding-top: 2.6rem;
+  position: relative;
+}
+body.fiori .card-customer { --card-line: #5d36ff; }
+body.fiori .card-schedule { --card-line: #046c7a; }
+body.fiori .card-price { --card-line: #e76500; }
+body.fiori .card-state { --card-line: #7858ff; }
+/* Nadpis sekce jako ve Fiori: text uvnitř karty, barevná je jen tenká linka vlevo. */
+body.fiori .form-card > legend,
+body.fiori .form-card.card-customer > legend, body.fiori .form-card.card-schedule > legend,
+body.fiori .form-card.card-price > legend, body.fiori .form-card.card-state > legend {
+  position: absolute;
+  top: 0.85rem;
+  left: 1rem;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--f-text);
+  border-radius: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+body.fiori .form-card > h3, body.fiori .loads h3, body.fiori [data-route] > h3 { font-size: 1rem; font-weight: 700; color: var(--f-text); }
+body.fiori .form-card .availability { border-top: 1px solid var(--f-line-soft); }
+
+/* Nakládka a vykládky: světlé Fiori odstíny, barevná linka vlevo zůstává pro orientaci. */
+body.fiori .load-row { background: var(--load-bg); border-radius: var(--f-radius-sm); }
+body.fiori [data-route] > [id$="-stops"] > .stop-row {
+  border: 0;
+  border-left: 4px solid var(--unload-a-line);
+  border-radius: var(--f-radius-sm);
+  background: var(--unload-a-bg);
+  box-shadow: none;
+}
+body.fiori [data-route] > [id$="-stops"] > .stop-row:nth-child(even) { border-left-color: var(--unload-b-line); background: var(--unload-b-bg); }
+body.fiori [data-route] > [id$="-stops"] > .stop-row .stop-pair::before {
+  border-radius: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+body.fiori .stop-item { background: rgba(255, 255, 255, 0.8); }
+body.fiori .comp-chip { border-radius: 0.25rem; border-color: var(--f-line); }
+body.fiori .comp-chip.on { border-color: var(--f-brand); background: var(--f-selected); }
+body.fiori .totals article { box-shadow: none; border: 1px solid var(--f-line-soft); border-radius: var(--f-radius-sm); }
+body.fiori .totals article strong { font-size: 1.125rem; font-weight: 700; }
+body.fiori input.zero-sale { border-color: var(--f-negative); background: var(--f-negative-bg); }
+
+/* Doklady. */
+body.fiori .docs-summary {
+  border: 0;
+  border-left: 4px solid var(--docs-line);
+  border-radius: var(--f-radius-sm);
+  background: var(--docs-bg);
+}
+body.fiori .docs-summary.complete { border-left-color: #36a41d; background: var(--f-positive-bg); }
+body.fiori .doc-group { border: 0; border-radius: var(--f-radius-sm); box-shadow: var(--f-shadow); }
+body.fiori .doc-group.load, body.fiori .doc-group.unload-a, body.fiori .doc-group.unload-b { border-left: 4px solid; }
+body.fiori .doc-group.load { border-left-color: var(--load-line); }
+body.fiori .doc-group.unload-a { border-left-color: var(--unload-a-line); }
+body.fiori .doc-group.unload-b { border-left-color: var(--unload-b-line); }
+body.fiori .doc-bar i { background: #36a41d; }
+
+/* ---------- Filtr stavů ---------- */
+body.fiori button.status-filter-toggle {
+  background: #fff;
+  color: var(--f-text);
+  border: 1px solid var(--f-field);
+  border-radius: 0.25rem;
+  font-weight: 400;
+}
+body.fiori .status-filter-panel { border: 0; border-radius: var(--f-radius-sm); box-shadow: var(--f-shadow-lg); }
+
+/* ---------- Kalendáře ---------- */
+body.fiori #calendar .weekend { background: var(--f-bg); }
+body.fiori #calendar .busy, body.fiori table.avail .busy { background: var(--f-info-bg); }
+body.fiori #calendar .over, body.fiori table.avail .over { background: var(--f-negative-bg); }
+body.fiori table.avail .free { background: var(--f-positive-bg); }
+body.fiori table.avail th.pick { background: var(--f-brand); }
+body.fiori .bk-scroll, body.fiori .week-scroll { border: 0; border-radius: var(--f-radius); box-shadow: var(--f-shadow); }
+body.fiori .wk-col.today, body.fiori .bk-row.pending .bk-track { background-color: var(--f-selected); }
+body.fiori .wk-now { background: var(--f-negative); }
+body.fiori .wk-event { border-radius: 0.25rem; }
+
+/* ---------- Pohled vozidla ---------- */
+body.fiori .vehicle-wrap { padding: 1rem; }
+body.fiori .dv-order {
+  border: 0;
+  border-radius: var(--f-radius);
+  box-shadow: var(--f-shadow);
+}
+body.fiori .dv-chip { border-radius: 0.25rem; background: var(--f-neutral-bg); color: var(--f-text-2); }
+body.fiori .dv-chip.comp { background: var(--f-critical-bg); color: var(--f-critical); }
+body.fiori .dv-badge { border-radius: 0.25rem; }
+body.fiori .dv-load { border-left-width: 4px; background: var(--load-bg); }
+body.fiori .dv-stop { border-left-width: 4px; }
+body.fiori .dv-nav a {
+  border: 1px solid #bcc3ca;
+  border-radius: var(--f-radius-sm);
+  background: #fff;
+  color: var(--f-link);
+  font-weight: 600;
+}
+body.fiori .dv-stop-note, body.fiori .dv-note { border: 0; border-left: 4px solid #e76500; border-radius: 0.25rem; background: var(--f-critical-bg); }
+body.fiori .dv-slot { border-color: var(--f-line); border-radius: var(--f-radius-sm); }
+body.fiori .dv-slot:hover { background: var(--f-hover); }
+
+/* ---------- Mobil a tablet ---------- */
+@media (max-width: 760px) {
+  body.fiori > header { padding: 0.35rem 0.75rem; }
+  body.fiori > .view-tabs { padding: 0 0.25rem; overflow-x: auto; flex-wrap: nowrap; }
+  body.fiori > .view-tabs button { flex: 0 0 auto; padding: 0 0.75rem; }
+  body.fiori .view-tabs #tab-queue { margin-left: 0; }
+  body.fiori dialog { width: 100%; max-width: 100%; max-height: 100%; height: 100%; border-radius: 0; }
+  body.fiori .dialog-head, body.fiori .detail-head { border-radius: 0; }
+}
+@media (pointer: coarse) {
+  body.fiori button, body.fiori input:not([type="checkbox"]):not([type="radio"]), body.fiori select { min-height: 2.75rem; }
+}
+
+/* Doladění: dnešní den modře (Fiori "selected"), záložky na mobilu bez posuvníku. */
+body.fiori .dv-day { border-color: var(--f-line-soft); border-radius: var(--f-radius-sm); background: var(--f-card); }
+body.fiori .dv-day.today { border-color: var(--f-brand); background: var(--f-selected); }
+body.fiori > .view-tabs { scrollbar-width: none; }
+body.fiori > .view-tabs::-webkit-scrollbar { display: none; }
+
+/* Bloky zakázek v kalendářích jsou tlačítka: vrátit jim vlastní vzhled místo Fiori tlačítka. */
+body.fiori .wk-event, body.fiori .wk-event:hover {
+  display: block;
+  min-height: 0;
+  padding: 0.15rem 0.3rem;
+  border: 0;
+  border-left: 4px solid var(--vehicle);
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--vehicle) 14%, #fff);
+  color: var(--f-text);
+  font-size: 0.74rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: left;
+}
+body.fiori .wk-event:hover { background: color-mix(in srgb, var(--vehicle) 26%, #fff); }
+body.fiori .wk-event.estimated { border: 1px dashed var(--vehicle); border-left: 4px dashed var(--vehicle); }
+body.fiori .wk-event b { color: var(--f-text); }
+body.fiori .dv-block, body.fiori .dv-block:hover {
+  min-height: 0; padding: 0 0.3rem; border: 0; border-radius: 0.25rem;
+  background: var(--unload-a-line); color: #fff; font-size: 0.72rem; font-weight: 700;
+}
+body.fiori .dv-block.b, body.fiori .dv-block.b:hover { background: var(--unload-b-line); }
+body.fiori .dv-slot, body.fiori .dv-slot:hover {
+  justify-content: flex-start; min-height: 0; padding: 0.4rem 0.6rem;
+  border: 1px solid var(--f-line-soft); border-left: 4px solid var(--unload-a-line); border-radius: var(--f-radius-sm);
+  background: var(--f-card); color: var(--f-text); font-weight: 400; text-align: left;
+}
+body.fiori .dv-slot:hover { background: var(--f-hover); }
+body.fiori .pill { background: var(--f-neutral-bg); color: var(--f-text-2); border: 0; }
+body.fiori.week-mode #week-view { width: var(--page); margin-inline: auto; }
+body.fiori button.dv-docs { background: var(--f-brand); border-color: var(--f-brand); color: #fff; }
+body.fiori button.dv-docs:hover { background: var(--f-brand-hover); border-color: var(--f-brand-hover); color: #fff; }
+body.fiori button.ghost[data-dv-confirm] { background: var(--f-positive-bg); border-color: #36a41d; color: var(--f-positive); }
+body.fiori button.ghost[data-dv-confirm]:hover { background: #ebf5cb; color: var(--f-positive); }
