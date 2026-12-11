@@ -37,7 +37,14 @@ function formatDate(value) {
 
 function pill(status) {
   const kind = status === "Uhrazeno" ? "ok" : status === "Po splatnosti" || status === "Částečně" ? "warn" : "";
-  return `<span class="pill ${kind}">${text(status)}</span>`;
+  return `<span class="pill ${kind}" data-status="${text(status)}">${text(status)}</span>`;
+}
+
+// Popisky sloupcového grafu: krátce („457 tis.“) a měsíc jako 1/26.
+const compact = new Intl.NumberFormat("cs-CZ", { notation: "compact", maximumFractionDigits: 1 });
+function monthLabel(value) {
+  const [year, month] = String(value ?? "").split("-");
+  return year && month ? `${Number(month)}/${year.slice(2)}` : String(value ?? "");
 }
 
 function customerNames(data) {
@@ -110,12 +117,17 @@ async function load(event, refresh = false) {
   document.querySelector("#overdue").textContent = money.format(data.overdue);
   document.querySelector("#cards").hidden = false;
 
+  // Sloupcový graf jako v analytice S/4HANA: výška sloupce podle obratu, nad ním zkrácená částka.
   const peak = Math.max(...data.months.map((month) => month.total), 1);
-  document.querySelector("#chart").innerHTML = data.months.map((month) => `
-    <div class="bar">
-      <span>${text(month.month)}</span>
-      <i style="width:${Math.max(2, month.total / peak * 100)}%"></i>
-      <b>${money.format(month.total)}</b>
+  const chart = document.querySelector("#chart");
+  chart.className = "columns";
+  chart.innerHTML = data.months.map((month) => `
+    <div class="col" title="${text(month.month)}: ${text(money.format(month.total))}">
+      <div class="plot">
+        <b>${text(compact.format(month.total))}</b>
+        <i style="height:${Math.max(1, month.total / peak * 100)}%"></i>
+      </div>
+      <span>${text(monthLabel(month.month))}</span>
     </div>`).join("");
   document.querySelector("#chart-wrap").hidden = false;
 
