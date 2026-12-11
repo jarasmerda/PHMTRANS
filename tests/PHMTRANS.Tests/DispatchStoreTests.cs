@@ -41,7 +41,11 @@ public sealed class DispatchPageTests
         var ordersJs = File.ReadAllText(Path.Combine(root, "dispecink-orders.js"));
 
         Assert.Contains("dispecink.js?v=16", html, StringComparison.Ordinal);
-        Assert.Contains("dispecink-orders.js?v=38", html, StringComparison.Ordinal);
+        Assert.Contains("dispecink-orders.js?v=39", html, StringComparison.Ordinal);
+        // Vzhled ve stylu Fiori: vlastní styl jen pro Dispečink, načtený po stylech stránky.
+        Assert.Contains("<body class=\"fiori\">", html, StringComparison.Ordinal);
+        Assert.True(html.IndexOf("dispecink-fiori.css", StringComparison.Ordinal) > html.IndexOf("</style>", StringComparison.Ordinal));
+        Assert.True(File.Exists(Path.Combine(root, "dispecink-fiori.css")));
         Assert.Contains("/api/dispatch/calendar?from=", ordersJs, StringComparison.Ordinal);
         Assert.Contains("-vehicle-note", ordersJs, StringComparison.Ordinal);
         Assert.Contains("data-toggle-availability", ordersJs, StringComparison.Ordinal);

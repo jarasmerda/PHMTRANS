@@ -1112,7 +1112,7 @@ function renderOrders(data) {
       <td>${orderDay(order.loadingDate)}</td>
       <td>${orderText(loadsText(order))}<br><span class="route-to">celkem ${orderLiters.format(Number(order.liters || 0))} l</span></td>
       <td class="num">${orderText(priceText(order))}</td>
-      <td>${orderText(order.status)}${order.isLocked ? `<br><span class="pill">Zámek</span>` : ""}</td>
+      <td><span class="status-pill" data-status="${orderText(order.status)}">${orderText(order.status)}</span>${order.isLocked ? `<br><span class="pill">Zámek</span>` : ""}</td>
       <td>${orderText(order.pohodaOrderNumber || "—")}<br>${order.latestSyncStatus ? syncPill(order.latestSyncStatus) : `<span class="pill">neodesláno</span>`}${order.latestSyncWarning ? `<div class="note warn">${orderText(order.latestSyncWarning)}</div>` : ""}${order.latestSyncError ? `<div class="note">${orderText(order.latestSyncError)}</div>` : ""}</td>
       <td><button type="button" data-open="${orderText(order.id)}">Otevřít</button></td>
     </tr>${order.missingDocumentsReason
