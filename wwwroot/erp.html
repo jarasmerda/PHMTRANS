@@ -6,8 +6,9 @@
   <title>Vydané faktury – PHM Trans</title>
   <link rel="stylesheet" href="/erp.css?v=23">
   <link rel="stylesheet" href="/filter.css?v=1">
+  <link rel="stylesheet" href="/erp-fiori.css?v=1">
 </head>
-<body>
+<body class="fiori">
   <header>
     <div>
       <a class="brand" href="https://phmtrans.cz/"><span>PHM</span> TRANS</a>
@@ -51,8 +52,8 @@
   <section class="cards" id="cards" hidden>
     <article><span>Faktur</span><strong id="count">0</strong></article>
     <article><span>Celkem s DPH</span><strong id="total">0</strong></article>
-    <article><span>Uhrazeno</span><strong id="paid">0</strong></article>
-    <article><span>Zbývá</span><strong id="unpaid">0</strong></article>
+    <article class="kpi-positive"><span>Uhrazeno</span><strong id="paid">0</strong></article>
+    <article class="kpi-critical"><span>Zbývá</span><strong id="unpaid">0</strong></article>
     <article class="alert"><span>Po splatnosti</span><strong id="overdue">0</strong></article>
   </section>
   <section id="chart-wrap" hidden>
@@ -105,6 +106,6 @@
   <p class="monthly-note" data-monthly-note hidden>Částky bez DPH podle data vystavení. Jen odběratelé ze skupiny B adresáře Pohody.</p>
   </div>
   <script src="/multi-filter.js?v=1"></script>
-  <script src="/erp.js?v=12"></script>
+  <script src="/erp.js?v=13"></script>
 </body>
 </html>
